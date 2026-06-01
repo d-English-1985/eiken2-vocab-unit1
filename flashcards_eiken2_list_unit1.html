@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英検2級重要単語リスト Unit 1 フラッシュカード</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    background: #1e1e24;
+    background-image: radial-gradient(circle at 20% 10%, #2a2a35 0%, #1a1a20 70%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 {
+    color: #ff9a3c;
+    margin-bottom: 6px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    color: #c8c8d0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 14px;
+  }
+  .progress {
+    color: #ffd28a;
+    font-size: 18px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .progress-bar {
+    width: 100%;
+    max-width: 600px;
+    height: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9a3c 0%, #6bcb77 100%);
+    transition: width 0.3s;
+    width: 5%;
+  }
+  .card {
+    width: 100%;
+    max-width: 600px;
+    min-height: 430px;
+    background: #fafafa;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px solid #ff9a3c;
+    margin-bottom: 18px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .card.back {
+    background: #fff8ee;
+    border-color: #6bcb77;
+    justify-content: flex-start;
+    padding-top: 32px;
+  }
+  .face-front, .face-back {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .face-back { display: none; }
+  .card.back .face-front { display: none; }
+  .card.back .face-back { display: flex; }
+  .word {
+    font-size: 40px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    word-break: break-word;
+    text-align: center;
+    width: 100%;
+  }
+  .phonetic {
+    font-size: 20px;
+    color: #e67e22;
+    margin-bottom: 12px;
+    font-weight: 500;
+    text-align: center;
+    width: 100%;
+  }
+  .pos {
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+    background: #ececec;
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .tap-hint {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #888;
+    text-align: center;
+    width: 100%;
+  }
+  .meaning {
+    font-size: 28px;
+    color: #c0392b;
+    font-weight: 700;
+    margin-bottom: 18px;
+    width: 100%;
+    text-align: center;
+  }
+  .example-label {
+    font-size: 12px;
+    color: #27ae60;
+    margin-bottom: 6px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+    text-align: left;
+  }
+  .example {
+    font-size: 15px;
+    color: #2c3e50;
+    line-height: 1.6;
+    background: white;
+    padding: 14px;
+    border-radius: 10px;
+    border-left: 4px solid #27ae60;
+    margin-bottom: 10px;
+    text-align: left;
+    width: 100%;
+  }
+  .example-jp {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.5;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 0 4px;
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 6px;
+    width: 100%;
+  }
+  .btn {
+    padding: 10px 22px;
+    border-radius: 22px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid;
+    transition: background 0.2s;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .btn-orange { background: #ff7e3c; color: #fff; border-color: #d35400; }
+  .btn-orange:active { background: #d35400; }
+  .btn-green { background: #27ae60; color: #fff; border-color: #1e8449; }
+  .btn-green:active { background: #1e8449; }
+  .btn-white { background: #fff; color: #1e1e24; border-color: #fff; }
+  .btn-white:active { background: #e0e0e0; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .speed-control {
+    background: white;
+    padding: 7px 14px;
+    border-radius: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #2c3e50;
+    font-weight: 500;
+    border: 2px solid #d35400;
+  }
+  .speed-control select {
+    border: 2px solid #ff7e3c;
+    border-radius: 15px;
+    padding: 3px 8px;
+    font-size: 13px;
+    background: white;
+    cursor: pointer;
+    font-weight: 700;
+    color: #d35400;
+    outline: none;
+    font-family: inherit;
+  }
+  .nav-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .nav-btn {
+    padding: 12px 28px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    border: 2px solid;
+    transition: background 0.2s;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .list-toggle {
+    display: block;
+    margin: 18px auto 0;
+    padding: 9px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    background: #ff7e3c;
+    color: #fff;
+    border: 2px solid #d35400;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .list-toggle:active { background: #d35400; }
+  .word-list {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    border: 2px solid #ff9a3c;
+  }
+  .word-list.show { display: block; }
+  .list-item {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e8e8e8;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 14px;
+  }
+  .list-item:active { background: #fff8ee; }
+  .list-item.current { background: #fff0e0; font-weight: 700; border-left: 4px solid #ff7e3c; }
+  .list-num { color: #d35400; min-width: 28px; font-weight: 700; }
+  .list-word { flex: 1; color: #2c3e50; }
+  .list-meaning { color: #1e8449; font-size: 13px; font-weight: 500; }
+  
+  @media (max-width: 480px) {
+    .word { font-size: 32px; }
+    .meaning { font-size: 22px; }
+    .example { font-size: 14px; }
+    .nav-btn { padding: 10px 20px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+  <h1>英検2級重要単語リスト Unit 1</h1>
+  <div class="subtitle">英検2級レベル 重要単語・熟語32選</div>
+  
+  <div class="progress" id="progress">1 / 32</div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+  
+  <div class="card" id="card">
+    <div class="face-front">
+      <div class="word" id="word"></div>
+      <div class="phonetic" id="phonetic"></div>
+      <div class="pos" id="pos"></div>
+      <div class="controls">
+        <button type="button" class="btn btn-orange" id="playWord">🔊 単語を再生</button>
+        <span class="speed-control">速度
+          <select id="speedSelect">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+        </span>
+      </div>
+      <div class="tap-hint">👆 タップで意味を表示</div>
+    </div>
+    <div class="face-back">
+      <div class="meaning" id="meaning"></div>
+      <div class="example-label">📖 例文</div>
+      <div class="example" id="example"></div>
+      <div class="example-jp" id="exampleJp"></div>
+      <div class="controls">
+        <button type="button" class="btn btn-green" id="playExample">🔊 例文を再生</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="nav-controls">
+    <button type="button" class="nav-btn btn-white" id="prevBtn">← 前へ</button>
+    <button type="button" class="nav-btn btn-orange" id="shuffleBtn">🔀 シャッフル</button>
+    <button type="button" class="nav-btn btn-green" id="resetBtn">🔄 リセット</button>
+    <button type="button" class="nav-btn btn-white" id="nextBtn">次へ →</button>
+  </div>
+  
+  <button type="button" class="list-toggle" id="listToggle">📋 単語一覧を表示</button>
+  
+  <div class="word-list" id="wordList"></div>
+
+<script>
+(function() {
+  var original = [
+    { word: "nuclear", phonetic: "/ˈnuːkliər/", pos: "形容詞 (adjective)", meaning: "核の、原子力の", example: "Japan uses some nuclear power for electricity.", exampleJp: "日本は電力のために原子力を一部使用しています。" },
+    { word: "flexible", phonetic: "/ˈfleksəbl/", pos: "形容詞 (adjective)", meaning: "柔軟な、融通のきく", example: "My work schedule is flexible, so I can choose my hours.", exampleJp: "私の仕事のスケジュールは柔軟なので、時間を選ぶことができます。" },
+    { word: "domestic", phonetic: "/dəˈmestɪk/", pos: "形容詞 (adjective)", meaning: "国内の、家庭の", example: "He works for a domestic company in Tokyo.", exampleJp: "彼は東京の国内企業で働いています。" },
+    { word: "suspicious", phonetic: "/səˈspɪʃəs/", pos: "形容詞 (adjective)", meaning: "不審な、疑わしい", example: "The man looked suspicious, so I called the police.", exampleJp: "その男は不審に見えたので、私は警察を呼びました。" },
+    { word: "Neither do I.", phonetic: "/ˈniːðər duː aɪ/", pos: "熟語 (phrase)", meaning: "(否定文に対して)私も〜ない", example: "\"I don't like coffee.\" \"Neither do I.\"", exampleJp: "「私はコーヒーが好きではありません。」「私もです。」" },
+    { word: "attitude", phonetic: "/ˈætɪtuːd/", pos: "名詞 (noun)", meaning: "態度、考え方", example: "Her positive attitude makes everyone happy.", exampleJp: "彼女の前向きな態度はみんなを幸せにします。" },
+    { word: "depressed", phonetic: "/dɪˈprest/", pos: "形容詞 (adjective)", meaning: "意気消沈した、落ち込んだ", example: "He felt depressed after failing the exam.", exampleJp: "彼は試験に落ちて落ち込みました。" },
+    { word: "obvious", phonetic: "/ˈɑːbviəs/", pos: "形容詞 (adjective)", meaning: "明らかな、明白な", example: "It is obvious that she is tired.", exampleJp: "彼女が疲れているのは明らかです。" },
+    { word: "capable", phonetic: "/ˈkeɪpəbl/", pos: "形容詞 (adjective)", meaning: "能力がある、有能な", example: "She is capable of solving difficult problems.", exampleJp: "彼女は難しい問題を解く能力があります。" },
+    { word: "efficient", phonetic: "/ɪˈfɪʃənt/", pos: "形容詞 (adjective)", meaning: "有能な、効率のよい", example: "This new machine is very efficient.", exampleJp: "この新しい機械はとても効率がよいです。" },
+    { word: "break up with", phonetic: "/breɪk ʌp wɪð/", pos: "熟語 (phrase)", meaning: "〜と別れる", example: "She broke up with her boyfriend last week.", exampleJp: "彼女は先週、彼氏と別れました。" },
+    { word: "application", phonetic: "/ˌæplɪˈkeɪʃən/", pos: "名詞 (noun)", meaning: "応用、申込み、申請", example: "I sent my application to the university.", exampleJp: "私は大学に申込書を送りました。" },
+    { word: "intelligence", phonetic: "/ɪnˈtelɪdʒəns/", pos: "名詞 (noun)", meaning: "知能、知性", example: "Dolphins are known for their high intelligence.", exampleJp: "イルカは高い知能で知られています。" },
+    { word: "impatience", phonetic: "/ɪmˈpeɪʃəns/", pos: "名詞 (noun)", meaning: "いらだち、あせり、短気", example: "He showed impatience while waiting in line.", exampleJp: "彼は列に並びながらいらだちを見せました。" },
+    { word: "welfare", phonetic: "/ˈwelfer/", pos: "名詞 (noun)", meaning: "福祉、幸福", example: "The government works for the welfare of the people.", exampleJp: "政府は国民の福祉のために働いています。" },
+    { word: "focus on", phonetic: "/ˈfoʊkəs ɑːn/", pos: "熟語 (phrase)", meaning: "〜に重点を置く、〜に集中する", example: "You should focus on your studies this year.", exampleJp: "今年は勉強に集中するべきです。" },
+    { word: "exhausted", phonetic: "/ɪɡˈzɔːstɪd/", pos: "形容詞 (adjective)", meaning: "疲れ切った、へとへとの", example: "I was exhausted after the long trip.", exampleJp: "長旅の後、私は疲れ切っていました。" },
+    { word: "responsible", phonetic: "/rɪˈspɑːnsəbl/", pos: "形容詞 (adjective)", meaning: "責任がある", example: "Parents are responsible for their children.", exampleJp: "親は子供に対して責任があります。" },
+    { word: "artificial", phonetic: "/ˌɑːrtɪˈfɪʃəl/", pos: "形容詞 (adjective)", meaning: "人工の、人造の", example: "This juice has artificial flavors.", exampleJp: "このジュースには人工の香料が入っています。" },
+    { word: "mature", phonetic: "/məˈtʃʊr/", pos: "形容詞 (adjective)", meaning: "成熟した、大人の", example: "She is very mature for her age.", exampleJp: "彼女は年齢の割にとても大人びています。" },
+    { word: "experiment", phonetic: "/ɪkˈsperɪmənt/", pos: "名詞 (noun)", meaning: "実験", example: "We did an interesting experiment in science class.", exampleJp: "私たちは理科の授業で面白い実験をしました。" },
+    { word: "conference", phonetic: "/ˈkɑːnfərəns/", pos: "名詞 (noun)", meaning: "会議、会合", example: "He attended an international conference in Tokyo.", exampleJp: "彼は東京の国際会議に出席しました。" },
+    { word: "reservation", phonetic: "/ˌrezərˈveɪʃən/", pos: "名詞 (noun)", meaning: "予約", example: "I made a reservation at the restaurant for tonight.", exampleJp: "私は今夜のためにレストランの予約をしました。" },
+    { word: "appointment", phonetic: "/əˈpɔɪntmənt/", pos: "名詞 (noun)", meaning: "(面会の)約束、予約", example: "I have an appointment with the doctor at 3 p.m.", exampleJp: "私は午後3時に医者の予約があります。" },
+    { word: "if not", phonetic: "/ɪf nɑːt/", pos: "熟語 (phrase)", meaning: "もしそうでないなら", example: "Hurry up. If not, we will be late.", exampleJp: "急いで。そうでなければ、私たちは遅れるよ。" },
+    { word: "come up with", phonetic: "/kʌm ʌp wɪð/", pos: "熟語 (phrase)", meaning: "〜を思いつく、考え出す", example: "She came up with a great idea for the project.", exampleJp: "彼女はそのプロジェクトのための素晴らしいアイデアを思いつきました。" },
+    { word: "spill", phonetic: "/spɪl/", pos: "動詞 (verb)", meaning: "こぼす、こぼれる", example: "I spilled coffee on my shirt this morning.", exampleJp: "今朝、シャツにコーヒーをこぼしてしまいました。" },
+    { word: "similar", phonetic: "/ˈsɪmələr/", pos: "形容詞 (adjective)", meaning: "類似した、似ている", example: "My sister and I have similar interests.", exampleJp: "妹と私は似た興味を持っています。" },
+    { word: "opposed", phonetic: "/əˈpoʊzd/", pos: "形容詞 (adjective)", meaning: "反対した、対立した", example: "Many people are opposed to the new law.", exampleJp: "多くの人々がその新しい法律に反対しています。" },
+    { word: "superior", phonetic: "/suːˈpɪriər/", pos: "形容詞 (adjective)", meaning: "優れた、上位の", example: "This product is superior to the others.", exampleJp: "この製品は他のものより優れています。" },
+    { word: "suitable", phonetic: "/ˈsuːtəbl/", pos: "形容詞 (adjective)", meaning: "適した、ふさわしい", example: "These shoes are suitable for running.", exampleJp: "これらの靴はランニングに適しています。" },
+    { word: "be opposed to", phonetic: "/biː əˈpoʊzd tuː/", pos: "熟語 (phrase)", meaning: "〜に反対する", example: "I am opposed to using plastic bags.", exampleJp: "私はビニール袋を使うことに反対です。" }
+  ];
+
+  var cards = original.slice();
+  var currentIndex = 0;
+  var speed = 1.0;
+  var englishVoice = null;
+
+  function initVoices() {
+    if (typeof speechSynthesis === 'undefined') return;
+    var voices = speechSynthesis.getVoices();
+    if (!voices || voices.length === 0) return;
+    englishVoice = null;
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang === 'en-US' && voices[i].name.indexOf('Google') !== -1) {
+        englishVoice = voices[i];
+        return;
+      }
+    }
+    for (var j = 0; j < voices.length; j++) {
+      if (voices[j].lang === 'en-US') { englishVoice = voices[j]; return; }
+    }
+    for (var k = 0; k < voices.length; k++) {
+      if (voices[k].lang === 'en-GB') { englishVoice = voices[k]; return; }
+    }
+    for (var l = 0; l < voices.length; l++) {
+      if (voices[l].lang && voices[l].lang.indexOf('en') === 0) { englishVoice = voices[l]; return; }
+    }
+  }
+
+  if (typeof speechSynthesis !== 'undefined') {
+    if (speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = initVoices;
+    }
+    initVoices();
+  }
+
+  function renderCard() {
+    var c = cards[currentIndex];
+    document.getElementById('word').textContent = c.word;
+    document.getElementById('phonetic').textContent = c.phonetic;
+    document.getElementById('pos').textContent = c.pos;
+    document.getElementById('meaning').textContent = c.meaning;
+    document.getElementById('example').textContent = c.example;
+    document.getElementById('exampleJp').textContent = c.exampleJp;
+    document.getElementById('progress').textContent = (currentIndex + 1) + ' / ' + cards.length;
+    document.getElementById('progressFill').style.width = Math.round(((currentIndex + 1) / cards.length) * 100) + '%';
+    document.getElementById('card').classList.remove('back');
+    document.getElementById('prevBtn').disabled = currentIndex === 0;
+    document.getElementById('nextBtn').disabled = currentIndex === cards.length - 1;
+    updateWordList();
+  }
+
+  function flipCard() {
+    document.getElementById('card').classList.toggle('back');
+  }
+
+  function nextCard() {
+    if (currentIndex < cards.length - 1) {
+      currentIndex++;
+      renderCard();
+    }
+  }
+
+  function prevCard() {
+    if (currentIndex > 0) {
+      currentIndex--;
+      renderCard();
+    }
+  }
+
+  function speak(text) {
+    if (typeof speechSynthesis === 'undefined') {
+      alert('お使いのブラウザは音声再生に対応していません');
+      return;
+    }
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = speed;
+      if (englishVoice) u.voice = englishVoice;
+      speechSynthesis.speak(u);
+    } catch (e) {
+      console.log('Speech error:', e);
+    }
+  }
+
+  function shuffle() {
+    for (var i = cards.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = cards[i];
+      cards[i] = cards[j];
+      cards[j] = tmp;
+    }
+    currentIndex = 0;
+    renderCard();
+  }
+
+  function resetCards() {
+    cards = original.slice();
+    currentIndex = 0;
+    renderCard();
+  }
+
+  function updateWordList() {
+    var list = document.getElementById('wordList');
+    var html = '';
+    for (var i = 0; i < cards.length; i++) {
+      html += '<div class="list-item' + (i === currentIndex ? ' current' : '') + '" data-index="' + i + '">';
+      html += '<span class="list-num">' + (i + 1) + '.</span>';
+      html += '<span class="list-word"></span>';
+      html += '<span class="list-meaning"></span>';
+      html += '</div>';
+    }
+    list.innerHTML = html;
+    var items = list.getElementsByClassName('list-item');
+    for (var k = 0; k < items.length; k++) {
+      items[k].getElementsByClassName('list-word')[0].textContent = cards[k].word;
+      items[k].getElementsByClassName('list-meaning')[0].textContent = cards[k].meaning;
+      (function(idx) {
+        items[idx].addEventListener('click', function() {
+          currentIndex = idx;
+          renderCard();
+        });
+      })(k);
+    }
+  }
+
+  document.getElementById('card').addEventListener('click', function(e) {
+    var target = e.target;
+    while (target && target !== this) {
+      if (target.classList && (target.classList.contains('controls') || target.tagName === 'BUTTON' || target.tagName === 'SELECT')) {
+        return;
+      }
+      target = target.parentNode;
+    }
+    flipCard();
+  });
+
+  document.getElementById('playWord').addEventListener('click', function(e) {
+    e.stopPropagation();
+    speak(cards[currentIndex].word);
+  });
+  document.getElementById('playExample').addEventListener('click', function(e) {
+    e.stopPropagation();
+    speak(cards[currentIndex].example);
+  });
+  document.getElementById('speedSelect').addEventListener('change', function() {
+    speed = parseFloat(this.value);
+  });
+  document.getElementById('speedSelect').addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+  document.getElementById('prevBtn').addEventListener('click', prevCard);
+  document.getElementById('nextBtn').addEventListener('click', nextCard);
+  document.getElementById('shuffleBtn').addEventListener('click', shuffle);
+  document.getElementById('resetBtn').addEventListener('click', resetCards);
+  document.getElementById('listToggle').addEventListener('click', function() {
+    document.getElementById('wordList').classList.toggle('show');
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') nextCard();
+    else if (e.key === 'ArrowLeft') prevCard();
+    else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  });
+
+  renderCard();
+})();
+</script>
+</body>
+</html>
